@@ -1,0 +1,28 @@
+services:
+  fastapi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fastapi_container
+    ports: 
+      - "8000:8000"
+    image: fastapi_app #custom image
+    env_file:
+      - .env
+    depends_on:
+      - db
+    volumes:
+    - ./:/app
+
+  db:
+    image: postgres:15 #official image
+    container_name: postgres_db
+    ports:
+      - "5432:5432"
+    env_file:
+      - .env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data #path in container where volume is maped
+
+volumes:
+  postgres_data: #creating the volume, we dont write anything as docker manages it by its own
